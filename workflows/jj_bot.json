@@ -1,0 +1,1365 @@
+{
+  "name": "JJ_BOT",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1232,
+        1072
+      ],
+      "id": "46ce1ba0-db40-4532-afb8-9d1b2712e2bb",
+      "name": "Telegram Trigger",
+      "webhookId": "5e39216b-eb8e-4607-aeb2-02911822acaa",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "=Olá! Seja bem vindo(a) a JJ Botica!\nSou o JJ BOT e estou aqui para lhe ajudar!\nBasta selecionar umas das 4 opções abaixo:",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Falar com Atendente",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar as promoções",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar preço de produto",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar produtos disponíveis",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": false
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -592,
+        1456
+      ],
+      "id": "a54ffbc0-86c5-4f26-a2bc-5f49971343ad",
+      "name": "Manda mensagem inicial",
+      "webhookId": "230419a6-3779-45ef-b4b0-c0854705ea33",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "Falar com Atendente",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a4845ad9-a3ac-4f7f-856f-0fe45fc4fe4e"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2c13f416-527b-48f9-ac4c-35f108607ebe",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "Consultar as promoções",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3654f533-4f08-4e5c-a5b4-79e35303e2ad",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "Consultar preço de produto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b5fcd82f-d55a-4d06-a1f3-b284fa5f6464",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "Consultar produtos disponíveis",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        576
+      ],
+      "id": "3a82a795-201a-4c72-915f-d45078bbb16f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        1456
+      ],
+      "id": "6fdb944d-678a-49ac-a4ca-a1ac18154d5c",
+      "name": "encerrar"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Ótimo! Aguarde um pouco, a Jack já vai te atender!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        304
+      ],
+      "id": "81b883d9-3977-40c6-a10f-e729453a8087",
+      "name": "Falar com atendente",
+      "webhookId": "8b3f36af-3cc3-446b-94ef-90b55a7a7574",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        304
+      ],
+      "id": "655dc3a1-b04d-454d-978a-5654af37e219",
+      "name": "encerrar1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1872,
+        496
+      ],
+      "id": "55dce890-3618-4a1d-aa16-0896940b6c29",
+      "name": "encerrar2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        688
+      ],
+      "id": "2214f7c9-05d0-4441-b6f9-487a56bdfeb8",
+      "name": "encerrar3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        880
+      ],
+      "id": "1ae2c69f-227d-4ab4-8ac2-291a48a101b9",
+      "name": "encerrar4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=Qual nome do produto que você deseja saber?",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        688
+      ],
+      "id": "5f18e44c-008e-4551-b40f-9b9a9f26f758",
+      "name": "Pergunta nome produto",
+      "webhookId": "d47338e2-59f0-41c5-8eb4-36f9fe77bda2",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=Qual o nome ou o tipo de produto que você deseja?",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        880
+      ],
+      "id": "ae2f74ab-915c-4d84-a0e2-a04d99cb9d48",
+      "name": "Pergunta nome ou tipo produto",
+      "webhookId": "d376a1d0-c5b7-421e-95af-6677f8b67d97",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2871aa86-50a9-44a6-bd60-3fec0006ec68",
+              "leftValue": "={{ $json.estado_Atual }}",
+              "rightValue": "CONSULTAR_PRECO",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -144,
+        1216
+      ],
+      "id": "31ca5c4d-eaba-4497-aae1-291ff484c277",
+      "name": "se estado = consultar_preço"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $('Monta mensagem').first().json.mensagem }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        1072
+      ],
+      "id": "174fd671-26c1-4aa5-a027-45ba2195023b",
+      "name": "Manda preço do produto",
+      "webhookId": "31984ad1-ef8c-40f1-ba48-86c7855d9523",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        976,
+        1072
+      ],
+      "id": "c2c670bc-4723-4843-bc33-823cf72f7162",
+      "name": "encerra"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        1312
+      ],
+      "id": "84b56ee6-4fd4-4eed-854c-db34eab60b69",
+      "name": "encerra2"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COALESCE(\n  (SELECT estado_atual FROM estado_usuario WHERE user_id = $1),\n  'MENU'\n) AS \"estado_Atual\";",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -592,
+        768
+      ],
+      "id": "d9dca75d-6ea4-4545-82d3-535e86b76ac6",
+      "name": "Busca estado atual da conversa1",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2871aa86-50a9-44a6-bd60-3fec0006ec68",
+              "leftValue": "={{ $json.estado_Atual }}",
+              "rightValue": "CONSULTAR_PRODUTO",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        1264
+      ],
+      "id": "d10175a2-8446-41c4-ac05-b423369b3f21",
+      "name": "se estado = consultar_produto"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'CONSULTAR_PRECO')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.from.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        976,
+        688
+      ],
+      "id": "fad3ab7b-76f2-4b0d-8179-85a601c20c24",
+      "name": "Grava estado CONSULTAR_PRECO",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'CONSULTAR_PRODUTO')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        976,
+        880
+      ],
+      "id": "20cbb910-6f8e-470c-8ceb-6050368b4606",
+      "name": "Grava estado CONSULTAR_PRODUTO",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'MENU')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1200,
+        304
+      ],
+      "id": "890cd58f-9be7-40bf-9e0f-795ce3e437b4",
+      "name": "Grava estado MENU",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'MENU')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1424,
+        496
+      ],
+      "id": "2c97d02b-45a2-42e4-b00c-f38bbcf63e91",
+      "name": "Grava estado MENU1",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'MENU')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        528,
+        1072
+      ],
+      "id": "9fe75d09-6100-49f9-ad2e-1aef22a048c8",
+      "name": "Grava estado MENU2",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'MENU')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        752,
+        1312
+      ],
+      "id": "ce3b327b-ac01-4c1d-95cf-1b3df851d6d1",
+      "name": "Grava estado MENU4",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT nome_produto, preco, preco_promocao\nFROM produtos\nWHERE position(unaccent(lower($1)) IN unaccent(lower(nome_produto))) > 0\nORDER BY nome_produto\nLIMIT 5;",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        80,
+        1072
+      ],
+      "id": "70412c28-7be1-4c23-922a-f8fc20dfe545",
+      "name": "Busca produto e preço",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $('Monta mensagem1').first().json.mensagem }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        1312
+      ],
+      "id": "47d2344d-6550-4e8f-94ef-8d0f7bcfb5b8",
+      "name": "Manda estoque do produto",
+      "webhookId": "fc2a143d-01c4-4092-8954-9fee881c9335",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT nome_produto\nFROM produtos\nWHERE em_estoque = TRUE\n  AND position(unaccent(lower($1)) IN unaccent(lower(nome_produto))) > 0\nORDER BY nome_produto\nLIMIT 5;",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        304,
+        1312
+      ],
+      "id": "e73fa30f-0b24-4607-a33e-ae7b2441556f",
+      "name": "Busca produto e estoque",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const itens = $input.all()\n  .map(i => i.json)\n  .filter(p => p.nome_produto);\n\nconst mensagem = itens.length\n  ? 'Encontrei:\\n' + itens.map(p => {\n      const precoPromocional = Number(p.preco_promocao);\n\n      const temPromocao =\n        p.preco_promocao !== null &&\n        p.preco_promocao !== undefined &&\n        p.preco_promocao !== '' &&\n        Number.isFinite(precoPromocional) &&\n        precoPromocional > 0;\n\n      const precoFinal = temPromocao\n        ? precoPromocional\n        : Number(p.preco);\n\n      const descricaoPreco = temPromocao\n        ? '🔥 Achei uma baita oferta '\n        : 'Preço está ';\n\n      return `• ${p.nome_produto}: ${descricaoPreco}: R$ ${precoFinal.toFixed(2)}`;\n    }).join('\\n')\n  : 'Não encontrei esse produto 😕 Tente outro nome ou escolha outra opção do menu';\n\nreturn [{ json: { mensagem } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        1072
+      ],
+      "id": "c4ea0d0d-e69d-4338-8ba2-613116197cb9",
+      "name": "Monta mensagem"
+    },
+    {
+      "parameters": {
+        "jsCode": "const itens = $input.all().map(i => i.json).filter(p => p.nome_produto);\n\nconst mensagem = itens.length\n  ? 'Disponível em estoque:\\n' + itens.map(p => `• ${p.nome_produto}`).join('\\n')\n  : 'Esse produto não está em estoque no momento 😕';\n\nreturn [{ json: { mensagem } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        1312
+      ],
+      "id": "59a20699-8e06-4059-9906-33362caac695",
+      "name": "Monta mensagem1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT nome_produto, preco, preco_promocao\nFROM produtos\nWHERE preco_promocao IS NOT NULL\nORDER BY nome_produto\nLIMIT 10;",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        976,
+        496
+      ],
+      "id": "950715b4-4c74-42d9-9921-05828b1a0635",
+      "name": "Busca promocoes",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const itens = $input.all().map(i => i.json).filter(p => p.nome_produto);\n\nconst mensagem = itens.length\n  ? '🔥 Promoções:\\n' + itens.map(p =>\n      `• ${p.nome_produto}: de R$ ${Number(p.preco).toFixed(2)} por R$ ${Number(p.preco_promocao).toFixed(2)}`\n    ).join('\\n')\n  : 'Não temos promoções no momento.';\n\nreturn [{ json: { mensagem } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        496
+      ],
+      "id": "02631654-6f17-4952-af87-be9b4b4162fe",
+      "name": "Monta mensagem2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $('Monta mensagem2').first().json.mensagem }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1648,
+        496
+      ],
+      "id": "0096e8b0-df23-4775-a6e4-e0dae25df728",
+      "name": "Manda mensagem de promoções",
+      "webhookId": "7cfb58e4-ccd7-48ad-b0c3-4d61097bb03b",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    (SELECT estado_atual\n     FROM estado_usuario\n     WHERE user_id = $1) AS estado_atual,\n\n    EXISTS (\n        SELECT 1\n        FROM estado_usuario\n        WHERE user_id = $1\n    ) AS usuario_existe;",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -1008,
+        1072
+      ],
+      "id": "f19a2e7b-1c50-4668-8261-cac5730851d5",
+      "name": "busca dados usuario",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "=Vou continuar com seu atendimento!\nEscolha uma das 4 opções abaixo:",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Falar com Atendente",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar as promoções",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar preço de produto",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Consultar produtos disponíveis",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": false
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        592
+      ],
+      "id": "fa395cb4-7c57-4c1b-804b-01487179873c",
+      "name": "Manda mensagem continuacao",
+      "webhookId": "c64796bf-fc1d-49d7-a9a9-0ce29cbaed78",
+      "credentials": {
+        "telegramApi": {
+          "id": "fMosZoGgRKYZx9hV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2871aa86-50a9-44a6-bd60-3fec0006ec68",
+              "leftValue": "={{ $json.usuario_existe }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=false",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -784,
+        1072
+      ],
+      "id": "8dd594d4-efc9-4f26-a415-32c46f993524",
+      "name": "conversa ja existia?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2871aa86-50a9-44a6-bd60-3fec0006ec68",
+              "leftValue": "={{ $json.estado_Atual }}",
+              "rightValue": "MENU",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=false",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -368,
+        768
+      ],
+      "id": "4a2f6541-b59a-4708-9605-f7b45912ecbf",
+      "name": "conversa está continuando do inicio?"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO estado_usuario (user_id, estado_atual)\nVALUES ($1, 'MENU')\nON CONFLICT (user_id)\nDO UPDATE SET estado_Atual = EXCLUDED.estado_Atual, atualizado_em = now();",
+        "options": {
+          "queryReplacement": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -368,
+        1456
+      ],
+      "id": "b861a3d5-5184-4684-8dc3-f3216ece9e1a",
+      "name": "Grava estado MENU3",
+      "credentials": {
+        "postgres": {
+          "id": "i119HIPHsL8oE7sY",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2871aa86-50a9-44a6-bd60-3fec0006ec68",
+              "leftValue": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}",
+              "rightValue": "Falar com Atendente",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "72bf7083-e16c-4895-8bee-d16c88565794",
+              "leftValue": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}",
+              "rightValue": "Consultar as promoções",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "a27884f4-ef1f-4a0c-889d-1344b8eddf32",
+              "leftValue": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}",
+              "rightValue": "Consultar preço de produto",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "b656529e-9de0-4da3-9228-22902da2b697",
+              "leftValue": "={{ $('Telegram Trigger').item.json.message.text.trim().slice(0, 100) }}",
+              "rightValue": "Consultar produtos disponíveis",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": "=false",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        336
+      ],
+      "id": "b37ef21f-5022-4337-98fd-f80dc0abe8d8",
+      "name": "mensagem é uma das opçoes?"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "busca dados usuario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manda mensagem inicial": {
+      "main": [
+        [
+          {
+            "node": "Grava estado MENU3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Falar com atendente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Busca promocoes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Grava estado CONSULTAR_PRECO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Grava estado CONSULTAR_PRODUTO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Falar com atendente": {
+      "main": [
+        [
+          {
+            "node": "Grava estado MENU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pergunta nome produto": {
+      "main": [
+        [
+          {
+            "node": "encerrar3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pergunta nome ou tipo produto": {
+      "main": [
+        [
+          {
+            "node": "encerrar4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "se estado = consultar_preço": {
+      "main": [
+        [
+          {
+            "node": "Busca produto e preço",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "se estado = consultar_produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manda preço do produto": {
+      "main": [
+        [
+          {
+            "node": "encerra",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca estado atual da conversa1": {
+      "main": [
+        [
+          {
+            "node": "conversa está continuando do inicio?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "se estado = consultar_produto": {
+      "main": [
+        [
+          {
+            "node": "Busca produto e estoque",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado CONSULTAR_PRECO": {
+      "main": [
+        [
+          {
+            "node": "Pergunta nome produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado CONSULTAR_PRODUTO": {
+      "main": [
+        [
+          {
+            "node": "Pergunta nome ou tipo produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado MENU": {
+      "main": [
+        [
+          {
+            "node": "encerrar1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado MENU1": {
+      "main": [
+        [
+          {
+            "node": "Manda mensagem de promoções",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado MENU2": {
+      "main": [
+        [
+          {
+            "node": "Manda preço do produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado MENU4": {
+      "main": [
+        [
+          {
+            "node": "Manda estoque do produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca produto e preço": {
+      "main": [
+        [
+          {
+            "node": "Monta mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manda estoque do produto": {
+      "main": [
+        [
+          {
+            "node": "encerra2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca produto e estoque": {
+      "main": [
+        [
+          {
+            "node": "Monta mensagem1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monta mensagem": {
+      "main": [
+        [
+          {
+            "node": "Grava estado MENU2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monta mensagem1": {
+      "main": [
+        [
+          {
+            "node": "Grava estado MENU4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca promocoes": {
+      "main": [
+        [
+          {
+            "node": "Monta mensagem2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monta mensagem2": {
+      "main": [
+        [
+          {
+            "node": "Grava estado MENU1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manda mensagem de promoções": {
+      "main": [
+        [
+          {
+            "node": "encerrar2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "busca dados usuario": {
+      "main": [
+        [
+          {
+            "node": "conversa ja existia?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manda mensagem continuacao": {
+      "main": [
+        []
+      ]
+    },
+    "conversa ja existia?": {
+      "main": [
+        [
+          {
+            "node": "Busca estado atual da conversa1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Manda mensagem inicial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conversa está continuando do inicio?": {
+      "main": [
+        [
+          {
+            "node": "mensagem é uma das opçoes?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "se estado = consultar_preço",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grava estado MENU3": {
+      "main": [
+        [
+          {
+            "node": "encerrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mensagem é uma das opçoes?": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Manda mensagem continuacao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "452646e7-9f91-476a-9436-6b6d24e5f3e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e3c3f2c3c1fde64829cbc13ca0a4bd082c9e53520716d362fc69865cb144fa6e"
+  },
+  "nodeGroups": [],
+  "id": "yDHkD0P3xUyguXuC",
+  "tags": []
+}
