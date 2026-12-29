@@ -67,8 +67,6 @@ Isso permite usar **um único Telegram Trigger** para conversas com várias etap
 - [ ] Tratamento de mensagens que não são texto (foto, áudio, sticker)
 - [ ] Testes automatizados com mensagens simuladas
 
-## 📄 Licença
-
-MIT. Projeto desenvolvido para estudo e portfólio.
+Projeto desenvolvido para estudo e portfólio.
 
 👩‍💻 Desenvolvido por **Micaelly Lima**
